@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Real Education — ústazlar</title>
-<meta name="description" content="Real Education oqıw orayınıń ústazları tizimi. Tájiriybesi hám nátiyjeleri.">
+<title>Real Education — muǵallimler</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -56,23 +55,29 @@
   button:hover { filter: brightness(1.08); }
   .note { color: var(--muted); font-size: 12px; margin-left: auto; }
 
-  .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); margin-top: 8px; }
-  .card {
-    background: linear-gradient(180deg, var(--card), var(--panel));
-    border: 1px solid var(--line); border-radius: 4px; padding: 30px 26px 24px; position: relative;
-    transition: border-color .3s, transform .3s;
-  }
-  .card:hover { border-color: var(--gold); transform: translateY(-2px); }
-  .card::before { content: ""; position: absolute; top: 0; left: 26px; width: 42px; height: 2px; background: var(--gold); }
-  .name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.2; }
-  .role { margin-top: 8px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
-  .stat { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); line-height: 1.6; }
-  .stat b { color: var(--ink); font-weight: 500; }
   .tags { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
   .tag { font-size: 11px; letter-spacing: .08em; padding: 5px 12px; border: 1px solid var(--gold-soft); color: var(--gold); border-radius: 999px; }
+  .role { margin-top: 8px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
   .del { margin-top: 18px; background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 9px 16px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
   .del:hover { color: var(--bg); background: var(--gold); border-color: var(--gold); }
 
+  .names { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin-top: 8px; }
+  .chip { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-weight: 600; text-align: left; padding: 14px 20px; border: 1px solid var(--line); border-radius: 2px; background: linear-gradient(180deg, var(--card), var(--panel)); color: var(--ink); cursor: pointer; transition: border-color .3s, color .3s; }
+  .chip:hover { border-color: var(--gold); color: var(--gold); }
+  .row { display: flex; gap: 10px; align-items: stretch; }
+  .row .chip { flex: 1; }
+  .row .del { margin-top: 0; white-space: nowrap; }
+  .chip small { display: block; font-family: 'Montserrat', system-ui, sans-serif; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-top: 4px; font-weight: 500; }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+  .overlay.open { display: flex; }
+  .papka { background: linear-gradient(180deg, var(--card), var(--panel)); border: 1px solid var(--gold); border-radius: 4px; padding: 34px 30px 28px; width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; position: relative; }
+  .pname { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 600; line-height: 1.15; margin: 10px 0 22px; }
+  .prow { padding: 14px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .prow span { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; font-weight: 500; }
+  .prow b { color: var(--ink); font-weight: 500; }
+  .prow a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gold); }
+  .muted { color: var(--muted); }
+  #pclose { position: absolute; top: 12px; right: 16px; background: transparent; border: none; color: var(--gold); font-size: 26px; padding: 4px 8px; cursor: pointer; }
   .empty { color: var(--muted); font-style: italic; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; }
   footer { margin: 64px 0 40px; text-align: center; color: var(--muted); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; border-top: 1px solid var(--line); padding-top: 28px; }
 
@@ -86,15 +91,19 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="eyebrow">Real Education · Nókis</div>
+    <div class="eyebrow">Real School · Nókis</div>
     <h1>Real Education</h1>
-    <p class="sub">Ústazlar tizimi</p>
+    <p class="sub">Muǵallimler tizimi</p>
     <div class="ornament"></div>
   </div>
 </header>
 
 <main class="wrap">
-  <h2>Jańa ústaz qosıw</h2>
+  <h2>Muǵallimler</h2>
+  <input id="qidi" type="search" placeholder="Atı boyınsha izle" style="margin-bottom:12px">
+  <div id="list" class="names"></div>
+
+  <h2>Jańa muǵallim qosıw</h2>
   <form class="add" id="f" autocomplete="off">
     <div><label for="ism">Atı</label><input id="ism" name="ism" required></div>
     <div><label for="familiya">Familiyası</label><input id="familiya" name="familiya" required></div>
@@ -102,6 +111,7 @@
     <div><label for="pan">Páni</label><input id="pan" name="pan" required></div>
     <div><label for="taj">Tájiriybe (jıl)</label><input id="taj" name="taj" type="number" min="0" step="1"></div>
     <div><label for="filial">Filiallar (útir menen)</label><input id="filial" name="filial" placeholder="Taza filial, Google filialı"></div>
+    <div><label for="insta">Instagram</label><input id="insta" name="insta" placeholder="@akkaunt"></div>
     <div class="full"><label for="nat">Nátiyjeleri</label><textarea id="nat" name="nat" placeholder="Mısalı: 800ge jaqın sertifikat alǵan"></textarea></div>
     <div class="actions">
       <button type="submit">Qosıw</button>
@@ -110,9 +120,9 @@
     </div>
   </form>
 
-  <h2>Ústazlar</h2>
-  <div id="list" class="grid"></div>
 </main>
+
+<div class="overlay" id="papka"><div class="papka"><button id="pclose" type="button" aria-label="Jabıw">×</button><div id="pbody"></div></div></div>
 
 <footer>Real Education · Nókis · Qaraqalpaqstan</footer>
 
@@ -124,20 +134,29 @@ const SEED = [
   { ism: "Nurjan", ata: "", familiya: "Yusupov", pan: "Qaraqalpaq tili", taj: 12,
     nat: "800ge jaqın sertifikat alǵan", filial: ["Gogil filialı", "Taza filial"] },
   { ism: "Aman", ata: "", familiya: "Sırajaddinov", pan: "Asnabatel", taj: "", nat: "", filial: [] },
-  { ism: "Ilham", ata: "", familiya: "Dawletiyarov", pan: "Ingliz tili", taj: 6, nat: "Oqıwshılarǵa Multilevel sertifikat tayarlaw (General English kursları)", filial: [] },
+  { ism: "Ilham", ata: "Dawletiyarovich", familiya: "Dawletiyarov", pan: "General English, IELTS, Multilevel", taj: 6, nat: "IELTS 7. Multilevel B2 sertifikatı (Listening, Reading C1)", filial: ["Nókis", "Gogol", "Ramada", "Bumer"], insta: "" },
   { ism: "Bahram", ata: "", familiya: "Sarsenbaev", pan: "Ingliz tili", taj: 7, nat: "200den artıq oqıwshıǵa Multilevel sertifikat", filial: [] },
-  { ism: "Aybek", ata: "Aytmuratovich", familiya: "Darxanov", pan: "Matematika", taj: 20, nat: "Milliy sertifikatqa tayarlaw", filial: [] },
-  { ism: "Jiyemurat", ata: "", familiya: "Uteuliev", pan: "Ingliz tili (IELTS)", taj: 6, nat: "Óz nátiyjesi: IELTS 7.5 (C1). Oqıwshılarınıń nátiyjesi: IELTS 7 (C1)", filial: ["Real Education"] }
+  { ism: "Aybek", ata: "Aytmuratovich", familiya: "Darxanov", pan: "Matematika", taj: 20, nat: "4 ayda A+ (Umirbaev Farrux). Oqıwshılar arasında eń joqarı bal: 90,15. Bilimi: QMU bakalavr (ámeliy matematika), TATU magistr (kompyuter ilimleri)", filial: ["Ramada"], insta: "@aybek_darxanov" },
+  { ism: "Jiyemurat", ata: "", familiya: "Uteuliev", pan: "Ingliz tili (IELTS)", taj: 6, nat: "Óz nátiyjesi: IELTS 7.5 (C1). Oqıwshılarınıń nátiyjesi: IELTS 7 (C1)", filial: ["Real Education"] },
+  { ism: "Dosnazar", ata: "Qoldasbaevish", familiya: "Xaliqnazarov", pan: "Biologiya", taj: 10, nat: "Qosibaeva Jansaya bir jılda A dáréjesine erisken", filial: ["Gogol", "Ramada"], insta: "@dosik1207" }
 ];
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+const DKEY = "real_education_deleted_v1";
+const keyOf = t => (String(t.ism) + " " + String(t.familiya)).toLowerCase();
+function deletedSet() {
+  try { return new Set(JSON.parse(localStorage.getItem(DKEY) || "[]")); } catch (e) { return new Set(); }
+}
 function load() {
+  let saved = [];
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) saved = JSON.parse(raw) || [];
   } catch (e) {}
-  return SEED.slice();
+  const seedKeys = new Set(SEED.map(keyOf));
+  const gone = deletedSet();
+  return saved.filter(t => !seedKeys.has(keyOf(t))).concat(SEED.filter(s => !gone.has(keyOf(s))).map(s => ({ ...s })));
 }
 function save(list) {
   try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
@@ -147,14 +166,10 @@ let teachers = load();
 
 function render() {
   const el = document.getElementById("list");
-  el.innerHTML = teachers.length ? teachers.map((t, i) => `
-    <div class="card">
-      <div class="name">${esc(t.ism)} ${esc(t.ata)} ${esc(t.familiya)}</div>
-      <div class="role">${esc(t.pan)}</div>
-      ${(t.taj !== "" && t.taj != null) || t.nat ? `<div class="stat">${(t.taj !== "" && t.taj != null) ? `<b>${esc(t.taj)} jıl</b> tájiriybe` : ""}${t.nat ? ((t.taj !== "" && t.taj != null) ? "<br>" : "") + esc(t.nat) : ""}</div>` : ""}
-      <div class="tags">${(t.filial || []).map(f => `<span class="tag">${esc(f)}</span>`).join("")}</div>
-      <button class="del" data-i="${i}" type="button">Óshirip tastaw</button>
-    </div>`).join("") : '<p class="empty">Ústaz maǵlumatı áli qosılmaǵan.</p>';
+  const q = (document.getElementById("qidi").value || "").trim().toLowerCase();
+  const shown = teachers.map((t, i) => ({ t, i })).filter(({ t }) => !q || [t.ism, t.ata, t.familiya].join(" ").toLowerCase().includes(q));
+  el.innerHTML = shown.length ? shown.map(({ t, i }) => `
+    <div class="row"><button class="chip" data-i="${i}" type="button">${esc(t.ism)} ${esc(t.familiya)}<small>${esc(t.pan)}</small></button><button class="del" data-i="${i}" type="button">Óshiriw</button></div>`).join("") : '<p class="empty">Muǵallim maǵlumatı áli qosılmaǵan.</p>';
 }
 
 document.getElementById("f").addEventListener("submit", e => {
@@ -163,7 +178,7 @@ document.getElementById("f").addEventListener("submit", e => {
   if (!v("ism") || !v("familiya") || !v("pan")) return;
   teachers.push({
     ism: v("ism"), ata: v("ata"), familiya: v("familiya"), pan: v("pan"),
-    taj: v("taj") || 0, nat: v("nat"),
+    taj: v("taj") || 0, nat: v("nat"), insta: v("insta"),
     filial: v("filial").split(",").map(s => s.trim()).filter(Boolean)
   });
   save(teachers);
@@ -171,14 +186,20 @@ document.getElementById("f").addEventListener("submit", e => {
   render();
 });
 
-document.getElementById("list").addEventListener("click", e => {
+document.addEventListener("click", e => {
+  if (e.target.id === "papka" || e.target.closest("#pclose")) return closePapka();
+  const chip = e.target.closest(".chip");
+  if (chip) return openPapka(+chip.dataset.i);
   const b = e.target.closest(".del");
   if (!b) return;
   const i = +b.dataset.i;
   if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Tastıyıqlaw"; return; }
+  const gone = teachers[i];
   teachers.splice(i, 1);
+  if (gone) { const d = deletedSet(); d.add(keyOf(gone)); try { localStorage.setItem(DKEY, JSON.stringify([...d])); } catch (e) {} }
   save(teachers);
   render();
+  closePapka();
 });
 
 document.getElementById("copy").addEventListener("click", async () => {
@@ -187,6 +208,27 @@ document.getElementById("copy").addEventListener("click", async () => {
   catch (e) { btn.textContent = "Kóshirip bolmadı"; }
 });
 
+function openPapka(i) {
+  const t = teachers[i];
+  if (!t) return;
+  const filials = (t.filial || []).map(f => `<span class="tag">${esc(f)}</span>`).join("") || '<span class="muted">Kórsetilmegen</span>';
+  const h = String(t.insta || "").trim();
+  const url = /^https?:/.test(h) ? h : "https://instagram.com/" + h.replace(/^@/, "");
+  const insta = h ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(h)}</a>` : '<span class="muted">Kórsetilmegen</span>';
+  document.getElementById("pbody").innerHTML = `
+    <div class="role">${esc(t.pan)}</div>
+    <div class="pname">${esc(t.ism)} ${esc(t.ata)} ${esc(t.familiya)}</div>
+    <div class="prow"><span>Tájiriybe</span><b>${t.taj ? esc(t.taj) + " jıl" : "—"}</b></div>
+    <div class="prow"><span>Instagram</span>${insta}</div>
+    <div class="prow"><span>Filiallar</span><div class="tags">${filials}</div></div>
+    <div class="prow"><span>Nátiyjeleri hám sertifikatları</span><b>${t.nat ? esc(t.nat) : "—"}</b></div>
+    <button class="del" data-i="${i}" type="button" style="margin-top:14px">Óshirip tastaw</button>`;
+  document.getElementById("papka").classList.add("open");
+}
+function closePapka() {
+  document.getElementById("papka").classList.remove("open");
+}
+document.getElementById("qidi").addEventListener("input", render);
 render();
 </script>
 </body>
